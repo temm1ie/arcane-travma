@@ -1,0 +1,17 @@
+- type: entity
+  id: hydroponicsTray
+  components:
+  - type: GaiaTray
+  - type: Sprite
+    layers:
+    - sprite: Structures/Hydroponics/containers.rsi
+      state: hydrotray3
+      color: "#6ee07a"
+      map: [ "gaia" ]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.GaiaTrayVisuals.IsGaia:
+        gaia:
+          True: { visible: true }
+          False: { visible: false }

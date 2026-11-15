@@ -1,0 +1,25 @@
+- type: reagent
+  id: EarthBlood
+  name: reagent-name-earth-blood
+  desc: reagent-desc-earth-blood
+  group: Biological
+  flavor: bitter
+  physicalDesc: reagent-physical-desc-viscous
+  color: "#5a2a1a"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:EvenHealthChange
+        damage:
+          Burn: -2
+          Toxin: -2
+          Airloss: -2
+          Brute: -2
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EarthBlood
+          min: 10
+        damage:
+          types:
+            Cellular: 0.5
