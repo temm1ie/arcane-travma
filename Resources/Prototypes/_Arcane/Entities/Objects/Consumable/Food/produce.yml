@@ -35,3 +35,86 @@
   - type: Tag
     tags:
     - Ambrosia
+
+- type: entity
+  parent: [ProduceBase, BaseSlicingRefinable]
+  id: GlassLog
+  name: glass-cap log
+  description: A brittle log that shatters into usable glass.
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 500
+  - type: StaticPrice
+    price: 75
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/towercap.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+  - type: Produce
+    plantId: GlassCapPlants
+  - type: ToolRefinable
+    qualityNeeded: Sawing
+    refineResult:
+    - id: SheetGlass1
+      amount: 5
+
+- type: entity
+  parent: [ProduceBase, BaseSlicingRefinable]
+  id: PlasteelLog
+  name: plasteel-cap log
+  description: A heavy log that can be sawed into plasteel.
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plasteel: 500
+  - type: StaticPrice
+    price: 100
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/steelcap.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 12
+  - type: Produce
+    plantId: PlasteelCapPlants
+  - type: ToolRefinable
+    qualityNeeded: Sawing
+    refineResult:
+    - id: SheetPlasteel1
+      amount: 5
+
+- type: entity
+  name: sunfruit
+  parent: FoodProduceBase
+  id: FoodSunfruit
+  description: A bright, sun-warmed fruit that feels ready to burst.
+  components:
+  - type: !Remove DamageOtherOnHit
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - fruity
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/lemon.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: SunfruitPlants
+  - type: TriggerOnLand
+  - type: FlashOnTrigger
+    range: 7
+  - type: EmitSoundOnTrigger
+    sound:
+      path: "/Audio/Effects/flash_bang.ogg"
+    positional: true
+  - type: SpawnOnTrigger
+    proto: GrenadeFlashEffect
+    predicted: true
+  - type: DeleteOnTrigger

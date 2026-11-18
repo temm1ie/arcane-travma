@@ -1,0 +1,60 @@
+- type: entity
+  name: life cannabis leaves
+  parent: [ProduceBaseRuminant, BaseMinorContraband]
+  id: LeavesCannabisLife
+  description: "Cannabis leaves that shimmer with a healing warmth."
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cannabis.rsi
+  - type: Produce
+    plantId: LifeCannabisPlants
+  - type: Edible
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 10
+      - ReagentId: THC
+        Quantity: 15
+
+- type: entity
+  name: dried life cannabis leaves
+  parent: [ProduceBaseRuminant, BaseMinorContraband]
+  id: LeavesCannabisLifeDried
+  description: "Dried life cannabis leaves, ready to be ground."
+  components:
+  - type: Stack
+    stackType: LeavesCannabisLifeDried
+    count: 1
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cannabis.rsi
+    state: dried
+
+- type: entity
+  name: ground life cannabis
+  parent: [SolutionFood, SolutionTiny, BaseItem, BaseMinorContraband]
+  id: GroundCannabisLife
+  description: "Ground life cannabis, ready to be rolled."
+  components:
+  - type: Stack
+    stackType: GroundCannabisLife
+    count: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 20
+      - ReagentId: THC
+        Quantity: 10
+  - type: Sprite
+    sprite: Objects/Misc/reagent_fillings.rsi
+    state: powderpile
+    color: green
+  - type: Construction
+    graph: smokeableGroundCannabisLife
+    node: groundLife
+  - type: Tag
+    tags:
+    - Smokable
+  - type: Item
+    size: Tiny

@@ -1,0 +1,27 @@
+- type: constructionGraph
+  id: smokeableJointLife
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: jointLife
+      steps:
+      - material: PaperRolling
+      - material: GroundCannabisLife
+        doAfter: 2
+  - node: jointLife
+    entity: JointLife
+
+- type: constructionGraph
+  id: smokeableGroundCannabisLife
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: groundLife
+      steps:
+      - material: LeavesCannabisLifeDried
+        amount: 2
+        doAfter: 5
+  - node: groundLife
+    entity: GroundCannabisLife

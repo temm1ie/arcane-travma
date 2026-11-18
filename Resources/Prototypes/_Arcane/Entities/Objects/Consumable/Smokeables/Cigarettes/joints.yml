@@ -1,0 +1,17 @@
+- type: entity
+  id: JointLife
+  parent: Joint
+  name: joint
+  suffix: Life
+  description: A roll of life cannabis wrapped in thin paper. It smells faintly of medicine.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 20
+      - ReagentId: THC
+        Quantity: 10
+  - type: Construction
+    graph: smokeableJointLife
+    node: jointLife

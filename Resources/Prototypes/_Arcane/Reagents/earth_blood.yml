@@ -16,10 +16,6 @@
           Airloss: -2
           Brute: -2
       - !type:HealthChange
-        conditions:
-        - !type:ReagentCondition
-          reagent: EarthBlood
-          min: 10
         damage:
           types:
-            Cellular: 0.5
+            Cellular: 0.25

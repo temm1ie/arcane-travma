@@ -1,0 +1,13 @@
+- type: stack
+  parent: BaseVerySmallStack
+  id: LeavesCannabisLifeDried
+  name: stack-dried-life-cannabis-leaves
+  icon: { sprite: /Textures/Objects/Specific/Hydroponics/cannabis.rsi, state: dried }
+  spawn: LeavesCannabisLifeDried
+
+- type: stack
+  parent: BaseVerySmallStack
+  id: GroundCannabisLife
+  name: stack-ground-life-cannabis
+  icon: { sprite: /Textures/Objects/Misc/reagent_fillings.rsi, state: powderpile }
+  spawn: GroundCannabisLife

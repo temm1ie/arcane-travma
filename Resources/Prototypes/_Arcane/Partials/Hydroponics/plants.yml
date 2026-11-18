@@ -1,0 +1,27 @@
+- type: entity
+  id: AmbrosiaDeusPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - AmbrosiaGaiaPlants
+
+- type: entity
+  id: TowercapPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - GlassCapPlants
+
+- type: entity
+  id: SteelcapPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - PlasteelCapPlants
+
+- type: entity
+  id: CannabisPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - LifeCannabisPlants

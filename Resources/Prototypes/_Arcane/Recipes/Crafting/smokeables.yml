@@ -1,0 +1,19 @@
+- type: construction
+  parent: BaseItemMisc
+  id: smokeableJointLife
+  graph: smokeableJointLife
+  targetNode: jointLife
+  theory:
+    SmokeablesKnowledge: 0
+  practical:
+    SmokeablesKnowledge: 1
+
+- type: construction
+  parent: BaseItemMisc
+  id: smokeableGroundCannabisLife
+  graph: smokeableGroundCannabisLife
+  targetNode: groundLife
+  theory:
+    SmokeablesKnowledge: 0
+  practical:
+    SmokeablesKnowledge: 1

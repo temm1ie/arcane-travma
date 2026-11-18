@@ -1,0 +1,8 @@
+- type: microwaveMealRecipe
+  id: RecipeDriedCannabisLife
+  name: dried life cannabis leaves recipe
+  result: LeavesCannabisLifeDried
+  time: 10
+  group: Medicinal
+  solids:
+    LeavesCannabisLife: 1

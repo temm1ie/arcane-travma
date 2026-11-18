@@ -29,3 +29,127 @@
         min: 5
         max: 20
         potencyDivisor: 4
+
+- type: entity
+  parent: BasePlant
+  id: GlassCapPlants
+  categories: [HideSpawnMenu]
+  name: glass cap
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/towercap.rsi
+  - type: PlantData
+    noun: seeds-noun-spores
+    name: seeds-glasscap-name
+    packetPrototype: GlassCapSeeds
+    productPrototypes: [ GlassLog ]
+  - type: Plant
+    lifespan: 80
+    maturation: 15
+    production: 3
+    yield: 5
+    potency: 1
+    growthStages: 3
+  - type: PlantGrowth
+    waterConsumption: 0.6
+    nutrientConsumption: 0.5
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288
+    highHeatTolerance: 308
+  - type: PlantTraitLigneous
+
+- type: entity
+  parent: BasePlant
+  id: PlasteelCapPlants
+  categories: [HideSpawnMenu]
+  name: plasteel cap
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/steelcap.rsi
+  - type: PlantData
+    noun: seeds-noun-spores
+    name: seeds-plasteelcap-name
+    packetPrototype: PlasteelCapSeeds
+    productPrototypes: [ PlasteelLog ]
+  - type: Plant
+    lifespan: 80
+    maturation: 15
+    production: 3
+    yield: 3
+    potency: 1
+    growthStages: 3
+  - type: PlantGrowth
+    waterConsumption: 0.6
+    nutrientConsumption: 0.8
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288
+    highHeatTolerance: 308
+  - type: PlantTraitLigneous
+
+- type: entity
+  parent: BasePlant
+  id: LifeCannabisPlants
+  categories: [HideSpawnMenu]
+  name: life cannabis
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cannabis.rsi
+  - type: PlantData
+    name: seeds-life-cannabis-name
+    packetPrototype: LifeCannabisSeeds
+    productPrototypes: [ LeavesCannabisLife ]
+  - type: Plant
+    lifespan: 75
+    maturation: 8
+    production: 12
+    yield: 2
+    potency: 20
+    growthStages: 3
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.4
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288
+    highHeatTolerance: 308
+  - type: PlantChemicals
+    chemicals:
+      THC:
+        min: 1
+        max: 10
+        potencyDivisor: 10
+      Omnizine:
+        min: 5
+        max: 20
+        potencyDivisor: 4
+
+- type: entity
+  parent: BasePlant
+  id: SunfruitPlants
+  categories: [HideSpawnMenu]
+  name: sunfruit tree
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/lemon.rsi
+  - type: PlantData
+    name: seeds-sunfruit-name
+    packetPrototype: SunfruitSeeds
+    productPrototypes: [ FoodSunfruit ]
+  - type: Plant
+    lifespan: 55
+    maturation: 6
+    production: 6
+    yield: 3
+    potency: 10
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        min: 1
+        max: 5
+        potencyDivisor: 20
+      Vitamin:
+        min: 1
+        max: 4
+        potencyDivisor: 25
