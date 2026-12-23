@@ -49,7 +49,7 @@ public abstract partial class SharedGunSystem
 
     /// <summary>
     /// Client-overriden function to do recoil for a shot.
-    /// Shooting is fully predicted so server doesn't need to do anything.
+    /// Local firing feedback owns gun camera recoil. <!-- Arcane-Edit: predicted shooting > local camera feedback -->
     /// </summary>
     protected virtual void Recoil(EntityUid? user, Vector2 recoil, float recoilScalar)
     {
@@ -70,7 +70,7 @@ public abstract partial class SharedGunSystem
         {
             RemoveShootable(uid);
             // TODO: Someone can probably yeet this a billion miles so need to pre-validate input somewhere up the call stack.
-            ThrowingSystem.TryThrow(uid, mapDirection, gun.Comp.ProjectileSpeedModified, user);
+            ThrowingSystem.TryThrow(uid, mapDirection, gun.Comp.ProjectileSpeedModified, user, recoil: false); // Arcane-Edit: throw camera recoil > gun feedback owns recoil
             return;
         }
 
@@ -102,6 +102,10 @@ public abstract partial class SharedGunSystem
     /// </summary>
     public Angle GetRecoilAngle(TimeSpan curTime, Entity<GunComponent> ent, Angle direction, EntityUid? user = null)
     {
+        // Arcane-Start
+        // Proficiency can change while a weapon is held, and initialization has no shooter.
+        RefreshModifiers(ent.AsNullable(), user);
+        // Arcane-End
         var (uid, comp) = ent;
         var timeSinceLastFire = (curTime - comp.LastFire).TotalSeconds;
         var newTheta = MathHelper.Clamp(comp.CurrentAngle.Theta + comp.AngleIncreaseModified.Theta - comp.AngleDecayModified.Theta * timeSinceLastFire, comp.MinAngleModified.Theta, comp.MaxAngleModified.Theta);
@@ -109,17 +113,21 @@ public abstract partial class SharedGunSystem
         comp.LastFire = comp.NextFire;
 
         // Convert it so angle can go either side.
-        var random = Random(uid).NextFloat(-0.5f, 0.5f);
+        var random = _netManager.IsServer ? _spreadRandom.NextFloat(-0.5f, 0.5f) : 0f; // Arcane-Edit: shared predicted spread > authoritative spread
 
         var angleEv = new GetRecoilModifiersEvent(uid, user ?? uid);
         if (user != null)
             RaiseLocalEvent(user.Value, ref angleEv);
         RaiseLocalEvent(uid, ref angleEv);
-        random *= angleEv.Modifier;
 
-        var spread = comp.CurrentAngle.Theta * random;
-        var angle = new Angle(direction.Theta + comp.CurrentAngle.Theta * random);
-        DebugTools.Assert(spread <= comp.MaxAngleModified.Theta * angleEv.Modifier);
+        // Arcane-Edit-Start: apply flat recoil angle bonus without clamping to MaxAngleModified
+        var effectiveTheta = Math.Max(0.0, comp.CurrentAngle.Theta * angleEv.Modifier + angleEv.FlatAngle.Theta);
+        var spread = effectiveTheta * random;
+        var angle = new Angle(direction.Theta + spread);
+        var maxAngleTheta = Math.Max(comp.MinAngleModified.Theta, comp.MaxAngleModified.Theta);
+        var maxEffectiveTheta = Math.Max(0.0, maxAngleTheta * angleEv.Modifier + angleEv.FlatAngle.Theta);
+        DebugTools.Assert(Math.Abs(spread) <= maxEffectiveTheta * 0.5 + 1e-6);
+        // Arcane-Edit-End
         return angle;
     }
 

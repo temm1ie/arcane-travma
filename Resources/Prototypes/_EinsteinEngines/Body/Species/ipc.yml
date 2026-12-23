@@ -5,6 +5,7 @@
 - type: markingsGroup
   # no undergarments its a robot??
   id: IPC
+  restoreDefaultOnDeselect: true # Arcane
   limits:
     enum.HumanoidVisualLayers.Head:
       limit: 1
@@ -219,7 +220,7 @@
     enableChargeCorruption: false
   - type: Uncloneable # it a fucking robot
   - type: MindControllable
-  - type: ZombieImmune
+  - type: SiliconZombie # Arcane
   - type: Fixtures
     fixtures:
       fix1:
@@ -321,6 +322,7 @@
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/IPC/parts.rsi
   - type: VisualOrgan
+    markingReplacesBase: true # Arcane
     data:
       sprite: _EinsteinEngines/Mobs/Species/IPC/parts.rsi
   - type: VisualOrganMarkings

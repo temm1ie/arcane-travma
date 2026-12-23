@@ -1,20 +1,21 @@
+using Content.Arcane.Client.Options.UI;
 using Content.Arcane.Client.Options.UI.Tabs;
 using Content.Client.Options.UI;
+using Content.Client.Options.UI.Tabs;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Arcane.Client.Options;
 
 /// <summary>
-/// Registers the customization tab before settings can be opened from the main menu.
+/// Adds customization and environment graphics options before settings can open from the main menu.
 /// </summary>
 [UsedImplicitly]
 public sealed class CustomizationUIController : UIController
 {
-    public override void Initialize()
+    // Register the static hooks once even when test clients start in parallel.
+    static CustomizationUIController()
     {
-        base.Initialize();
-        OptionsMenu.ConfigureExtensions -= ConfigureOptions;
         OptionsMenu.ConfigureExtensions += ConfigureOptions;
     }
 
@@ -22,7 +23,24 @@ public sealed class CustomizationUIController : UIController
     {
         var tab = new CustomizationTab();
         menu.Tabs.AddChild(tab);
-        menu.Tabs.SetTabTitle(menu.Tabs.ChildCount - 1, Loc.GetString("ui-options-tab-customization"));
+        Robust.Client.UserInterface.Controls.TabContainer.SetTabTitle(tab, Loc.GetString("ui-options-tab-customization"));
+        menu.ReloadExtensionLocalization += () =>
+        {
+            Robust.Client.UserInterface.Controls.TabContainer.SetTabTitle(tab, Loc.GetString("ui-options-tab-customization"));
+            tab.ReloadLocalization();
+        };
         menu.ReloadExtensions += tab.Control.ReloadValues;
+
+        foreach (var child in menu.Tabs.Children)
+        {
+            if (child is not GraphicsTab graphics)
+                continue;
+
+            var environment = new EnvironmentThemeOptions();
+            environment.Configure(graphics.Control);
+            graphics.AdditionalOptions.AddChild(environment);
+            menu.ReloadExtensionLocalization += environment.ReloadLocalization;
+            break;
+        }
     }
 }

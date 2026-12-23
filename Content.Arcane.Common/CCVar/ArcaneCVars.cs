@@ -57,6 +57,10 @@ public sealed partial class ArcaneCVars
     public static readonly CVarDef<float> RadioBarkVolume =
         CVarDef.Create("audio.radio_bark_volume", 0.5f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// <summary>Listener volume for music played by station radio receivers.</summary>
+    public static readonly CVarDef<float> StationRadioVolume =
+        CVarDef.Create("audio.station_radio_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     #region Client customization
 
     public static readonly CVarDef<bool> ChatRunechat =
@@ -91,6 +95,15 @@ public sealed partial class ArcaneCVars
 
     public static readonly CVarDef<float> ChatRunechatPostTypingLifetime =
         CVarDef.Create("chat.runechat_post_typing_lifetime", 2f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> PainFlashEnabled =
+        CVarDef.Create("accessibility.pain_flash_enabled", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Intensity multiplier for the pain flash overlay. Zero disables the effect and one is full intensity.
+    /// </summary>
+    public static readonly CVarDef<float> PainFlashIntensity =
+        CVarDef.Create("accessibility.pain_flash_intensity", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     public static readonly CVarDef<bool> UseCustomInteractionOutlineColors =
         CVarDef.Create("interaction_outline.use_custom_colors", false, CVar.CLIENTONLY | CVar.ARCHIVE);

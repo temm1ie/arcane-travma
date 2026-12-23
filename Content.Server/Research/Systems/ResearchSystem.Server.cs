@@ -20,6 +20,7 @@ public sealed partial class ResearchSystem
         SubscribeLocalEvent<ResearchServerComponent, ComponentShutdown>(OnServerShutdown);
         SubscribeLocalEvent<ResearchServerComponent, TechnologyDatabaseModifiedEvent>(OnServerDatabaseModified);
         SubscribeLocalEvent<ResearchClientComponent, GotEmaggedEvent>(OnResearchClientEmagged); // Arcane
+        SubscribeLocalEvent<ResearchServerComponent, EntParentChangedMessage>(OnServerParentChanged); // Arcane
     }
 
     private void OnServerStartup(EntityUid uid, ResearchServerComponent component, ComponentStartup args)
@@ -41,6 +42,24 @@ public sealed partial class ResearchSystem
         Dirty(uid, component);
         ConnectUnregisteredClientsOnServerGrid(uid);
         Timer.Spawn(0, () => SyncServerClients(uid));
+    }
+
+    private void OnServerParentChanged(Entity<ResearchServerComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (ent.Comp.Clients.Count == 0)
+            return;
+
+        var grid = args.Transform.GridUid;
+        if (TryComp(args.OldParent, out TransformComponent? oldParent) && oldParent.GridUid == grid)
+            return;
+
+        foreach (var client in ent.Comp.Clients.ToArray())
+        {
+            if (grid.HasValue && TryComp(client, out TransformComponent? transform) && transform.GridUid == grid)
+                continue;
+
+            UnregisterClient(client, ent, serverComponent: ent.Comp);
+        }
     }
 
     private void SyncServerClients(EntityUid uid)
@@ -72,7 +91,7 @@ public sealed partial class ResearchSystem
     }
     // Arcane-End
 
-    private void OnServerShutdown(EntityUid uid, ResearchServerComponent component, ComponentShutdown args)
+    private void OnServerShutdown(EntityUid uid, ResearchServerComponent component, ref ComponentShutdown args)
     {
         // Arcane-Start
         var survivingAuthority = GetNetworkServers(uid, component)
@@ -154,11 +173,8 @@ public sealed partial class ResearchSystem
             return;
         // Arcane-End
 
-        if (!CanRun(uid))
-            return;
-
-        // Arcane-Edit-Start
-        foreach (var generation in GetPointGenerationPerSecond(uid, component))
+        // Arcane-Edit-Start: keep the cadence and balance on the authority, even when a peer powers generation.
+        foreach (var generation in GetPointGenerationPerSecond(uid, component, allowPoweredPeer: true))
         {
             ModifyServerPoints(uid, generation.Type, generation.Amount * time, component);
         }
@@ -275,11 +291,27 @@ public sealed partial class ResearchSystem
     // Arcane-Start
     public List<ResearchPointAmount> GetPointGenerationPerSecond(EntityUid uid, ResearchServerComponent? component = null)
     {
-        if (!Resolve(uid, ref component) || !CanRun(uid))
+        return GetPointGenerationPerSecond(uid, component, allowPoweredPeer: false);
+    }
+
+    private List<ResearchPointAmount> GetPointGenerationPerSecond(
+        EntityUid uid,
+        ResearchServerComponent? component,
+        bool allowPoweredPeer)
+    {
+        if (!Resolve(uid, ref component))
+            return new List<ResearchPointAmount>();
+
+        var powered = CanRun(uid);
+        if (!powered && !allowPoweredPeer)
+            return new List<ResearchPointAmount>();
+
+        var networkServers = GetNetworkServers(uid, component);
+        if (!powered && !networkServers.Any(CanRun))
             return new List<ResearchPointAmount>();
 
         var generation = new Dictionary<string, int>();
-        foreach (var networkServer in GetNetworkServers(uid, component))
+        foreach (var networkServer in networkServers)
         {
             // The server's generation switch stops all its periodic points: own sources and every client (anomaly
             // vessels too). One-off rewards such as experiments do not come through here.
@@ -432,11 +464,15 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref component, false))
             return [uid];
 
+        // Server discovery is grid-local; a remote server with the default ID is not a peer.
+        if (Transform(uid).GridUid is not { } grid)
+            return [uid];
+
         var servers = new List<EntityUid>();
-        var query = EntityQueryEnumerator<ResearchServerComponent>();
-        while (query.MoveNext(out var serverUid, out var serverComp))
+        var query = EntityQueryEnumerator<ResearchServerComponent, TransformComponent>();
+        while (query.MoveNext(out var serverUid, out var serverComp, out var transform))
         {
-            if (serverComp.NetworkId != component.NetworkId)
+            if (transform.GridUid != grid || serverComp.NetworkId != component.NetworkId)
                 continue;
 
             servers.Add(serverUid);
@@ -511,7 +547,8 @@ public sealed partial class ResearchSystem
         if (!args.IsInDetailsRange)
             return;
 
-        var generation = GetPointGenerationPerSecond(uid, component);
+        var allowPoweredPeer = !CanRun(uid) && GetNetworkAuthority(uid, component) == uid;
+        var generation = GetPointGenerationPerSecond(uid, component, allowPoweredPeer);
         var points = generation.Sum(x => x.Amount);
         var typePoints = string.Join(", ",
             generation
@@ -520,7 +557,8 @@ public sealed partial class ResearchSystem
                     ("type", LocalizePointType(x.Type)),
                     ("amount", x.Amount))));
 
-        var msg = Loc.GetString("research-server-examine",
+        var msg = Loc.GetString(
+            allowPoweredPeer && generation.Count != 0 ? "research-server-examine-network" : "research-server-examine",
             ("name", component.ServerName),
             ("points", points));
 

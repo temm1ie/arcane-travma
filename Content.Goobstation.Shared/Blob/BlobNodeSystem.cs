@@ -58,8 +58,8 @@ public sealed partial class BlobNodeSystem : EntitySystem
             tile.Tile != NodeTile) // ignore core it will delete stuff itself
             return;
 
-        PredictedQueueDel(ent.Comp.BlobFactory);
-        PredictedQueueDel(ent.Comp.BlobResource);
+        QueueDel(ent.Comp.BlobFactory);
+        QueueDel(ent.Comp.BlobResource);
     }
 
     private void Pulse(Entity<BlobNodeComponent> ent, Entity<BlobCoreComponent> core)
@@ -100,14 +100,18 @@ public sealed partial class BlobNodeSystem : EntitySystem
             if (now < ent.Comp.NextPulse)
                 continue;
 
-            ent.Comp.NextPulse = now + ent.Comp.PulseFrequency;
-
             if (_tileQuery.CompOrNull(ent)?.Core is not { } core ||
                 !_coreQuery.TryComp(core, out var coreComp))
             {
-                PredictedQueueDel(ent);
+                QueueDel(ent);
                 continue;
             }
+
+            // Arcane-Start
+            var chem = ProtoMan.Index(coreComp.CurrentChem);
+            var interval = chem.NodePulseSeconds is { } seconds ? TimeSpan.FromSeconds(seconds) : ent.Comp.PulseFrequency;
+            ent.Comp.NextPulse = now + interval;
+            // Arcane-End
 
             Pulse(ent, (core, coreComp));
         }

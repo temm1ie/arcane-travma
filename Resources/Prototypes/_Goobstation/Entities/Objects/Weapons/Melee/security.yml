@@ -7,7 +7,7 @@
   description: A lightweight, durable baton made from advanced polymers. Delivers less-than-lethal force for compliance and control.
   components:
   - type: WeaponClass
-    class: NonLethal
+    class: MeleeWeapon # Arcane-Edit: class: NonLethal > class: MeleeWeapon
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Melee/polybaton.rsi
     state: icon
@@ -22,13 +22,13 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Blunt: 7 # Arcane-Edit: 12 > 7
+        Blunt: 8 # Arcane-Edit: 12 > 8
     soundHit:
       path: /Audio/_Goobstation/Weapons/Baton/woodhit.ogg
   - type: StaminaDamageOnHit
-    damage: 18 # Arcane-Edit: 15 > 18
+    damage: 20 # Arcane-Edit: 15 > 20
   - type: MeleeThrowOnHit
-    distance: 1
+    distance: 2 # Arcane-Edit: 1 > 2
     speed: 5
   - type: Item
     size: Normal
@@ -49,7 +49,7 @@
   description: A compact, throwable spear with a retractable shaft. Designed for both melee and ranged use.
   components:
   - type: WeaponClass
-    class: Polearm
+    class: MeleeWeapon # Arcane-Edit: class: Polearm > class: MeleeWeapon
   - type: Item
     size: Normal
     storedRotation: 45

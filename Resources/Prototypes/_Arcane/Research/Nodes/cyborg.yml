@@ -27,6 +27,7 @@
   - ClothingOuterCardborg
   - BasicCyberneticEyes
   - BasicCyberneticLungs
+  - BasicCyberneticStomach
   position: -4,3
 
 - type: technology
@@ -232,6 +233,13 @@
   - AugmentSurgeryPanelElectronics
   - AugmentStrengthCasing
   - AugmentStrengthElectronics
+  - AugmentPaperworkPanelElectronics
+  - BreathingTubeAugment
+  - CyberThrustersAugment
+  - HerculeanSpineAugment
+  - AntiDropAugment
+  - BasicReviverAugment
+  - PhotonProjectorAugment
   position: -7,3
 
 - type: technology
@@ -298,6 +306,7 @@
   - Cybernetics
   recipeUnlocks:
   - UpgradedCyberneticLungs
+  - UpgradedCyberneticStomach
   position: -2,3
 
 - type: technology
@@ -319,7 +328,11 @@
   - CyberOrgans
   requiredExperiments:
   - ScanningPeopleAugmentedOrgans
-  # TODO
+  recipeUnlocks:
+  - AdvancedCyberneticStomach
+  - AdvancedCyberneticLiver
+  - AdvancedCyberneticHeart
+  - GlowCyberneticEyes
   position: -2,4
 
 - type: technology

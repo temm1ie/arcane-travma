@@ -89,15 +89,16 @@
     ScanningPointsBluespaceCrystal: 5000
   recipeUnlocks:
   - MaterialSiloMachineCircuitboard
+  - DrinkShakerBluespace
   - OreBagOfHolding
-  - BluespaceBeaker
-  - SyringeBluespace
   - BluespaceBodyBag
   - ConstructionBagOfHolding
   - ClothingBeltChemBagXenobiologyHolding
   - PlantBagOfHolding
-  - VialBluespace
   - ClothingBackpackHarmpack
+  - WeaponParticleDecelerator
+  - VehicleHoverchairSci
+  - SprayPainterInfinite
   position: 0,6
 
 - type: technology
@@ -124,6 +125,8 @@
   - StationTeleportersControlCircuitboard
   - StationTeleporterMachineCircuitboard
   - TeleporterChipBlank
+  - BluespaceGroundingImplanter
+  - ExileImplanter
   position: -1,6
 
 - type: technology
@@ -182,12 +185,13 @@
   - ClothingBackpackMessengerHolding
   - ClothingBackpackHolding
   - ClothingBackpackSatchelHolding
+  - BluespaceBeaker
+  - VialBluespace
+  - SyringeBluespace
   - WeaponTetherGun
   - WeaponGauntletGorilla
   - ClothingOuterArmorReactiveUnfinished
 #  - PolymorphBelt # TODO
-  - VehicleHoverchairSci
-  - WeaponParticleDecelerator
   - WeaponForceGun
   - WeaponGauntletGorilla
   position: 1,8
@@ -207,14 +211,17 @@
   technologyPrerequisites:
   - FundamentalScience
   recipeUnlocks:
-  - BasicGalaticCommonTranslatorImplanter
+  - SkillChipLanguageTauCetiBasic
   - BubblishTranslator
   - DraconicTranslator
   - SolCommonTranslator
   - RootSpeakTranslator
   - MofficTranslator
-  - ChevalTranslatorImplanter
+  - SkillChipLanguageCheval
   - NewKinPidginTranslator
+  - KarshanTranslator
+  - DwarvishTranslator
+  - MiliranTranslator
   position: -1,8
 
 - type: technology
@@ -222,8 +229,8 @@
   name: research-technology-advanced-translation
   description: research-technology-advanced-translation-desc
   icon:
-    sprite: Objects/Specific/Medical/implanter.rsi
-    state: implanter0
+    sprite: _Trauma/Objects/Specific/brain_chips.rsi
+    state: icon
   discipline: Scientific
   tier: 3
   pointCosts:
@@ -232,13 +239,15 @@
   technologyPrerequisites:
   - BasicTranslation
   recipeUnlocks:
-  - AdvancedGalaticCommonTranslatorImplanter
-  - BubblishTranslatorImplanter
-  - DraconicTranslatorImplanter
-  - SolCommonTranslatorImplanter
-  - RootSpeakTranslatorImplanter
-  - MofficTranslatorImplanter
-  - NewKinPidginTranslatorImplanter
+  - SkillChipLanguageBubblish
+  - SkillChipLanguageDraconic
+  - SkillChipLanguageSolCommon
+  - SkillChipLanguageRootSpeak
+  - SkillChipLanguageMoffic
+  - SkillChipLanguageNewKinPidgin
   - AnimalTranslator
   - XenoTranslator
+  - SkillChipLanguageKarshan
+  - SkillChipLanguageDwarvish
+  - SkillChipLanguageMiliran
   position: -1,9

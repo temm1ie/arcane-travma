@@ -193,17 +193,31 @@ public abstract partial class SharedBuckleSystem
 
     private void OnBuckleUpdateCanMove(EntityUid uid, BuckleComponent component, UpdateCanMoveEvent args)
     {                            // Goobstation
-        if (component.Buckled && TryComp<StrapComponent>(component.BuckledTo, out var strap) && strap.BlockMovement)
+        // Arcane-Start: straps may veto rider movement based on their current state.
+        if (component.BuckledTo is not { } strapUid || !TryComp<StrapComponent>(strapUid, out var strap))
+            return;
+
+        if (strap.BlockMovement)
+        {
             args.Cancel();
+            return;
+        }
+
+        var attempt = new StrapRiderMoveAttemptEvent(args);
+        RaiseLocalEvent(strapUid, ref attempt);
+        // Arcane-End
     }
 
     // WD EDIT START
     private void OnUnbuckleDoAfter(EntityUid uid, BuckleComponent component, UnbuckleDoAfterEvent args)
     {
-        if (args.Cancelled || !CanUnbuckle((uid, component), uid, true, out var strap))
+        if (args.Cancelled || args.Handled ||
+            args.Target != component.BuckledTo ||
+            !CanUnbuckle((uid, component), uid, true, out var strap))
             return;
 
         Unbuckle((uid, component), strap, uid);
+        args.Handled = true; // Arcane
     }
     // WD EDIT END
 
@@ -454,7 +468,12 @@ public abstract partial class SharedBuckleSystem
         // WD EDIT START
         if (buckle.Owner == user && strap.Comp.SelfUnBuckleDelay != TimeSpan.Zero)
         {
-            var doAfter = new DoAfterArgs(EntityManager, buckle.Owner, strap.Comp.SelfUnBuckleDelay, new UnbuckleDoAfterEvent(), buckle.Owner);
+            var doAfter = new DoAfterArgs(EntityManager, buckle.Owner, strap.Comp.SelfUnBuckleDelay, new UnbuckleDoAfterEvent(),
+                buckle.Owner, target: strap.Owner) // Arcane: Keep the action tied to this strap
+            {
+                BreakOnMove = true,
+                BreakOnDamage = true,
+            };
             return _doAfter.TryStartDoAfter(doAfter);
         }
         // WD EDIT END
