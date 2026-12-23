@@ -1,0 +1,11 @@
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectStealth
+  name: invisible
+  components:
+  - type: ForcedStealthStatusEffect
+    visibility: 0
+  - type: StatusEffectAlert
+    alert: InvisibleAlert
+  - type: ExaminableStatusEffect
+    messageId: status-effect-examine-krocaine

@@ -7,3 +7,9 @@
         children:
         - id: SunfruitSeeds
           amount: 2
+        - id: CoffeeArabicaSeeds
+          amount: 2
+        - id: CoffeeRobustaSeeds
+          amount: 2
+        - id: BlueSpaceBananaSeeds
+          amount: 2

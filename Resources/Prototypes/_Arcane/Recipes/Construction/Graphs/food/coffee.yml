@@ -1,0 +1,33 @@
+- type: constructionGraph
+  id: CoffeeArabicaRoast
+  start: start
+  graph:
+
+  - node: start
+    edges:
+    - to: roasted
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+
+  - node: roasted
+    entity: FoodCoffeeArabicaRoasted
+
+- type: constructionGraph
+  id: CoffeeRobustaRoast
+  start: start
+  graph:
+
+  - node: start
+    edges:
+    - to: roasted
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+
+  - node: roasted
+    entity: FoodCoffeeRobustaRoasted

@@ -1650,7 +1650,7 @@
     name: seeds-ambrosiavulgaris-name
     packetPrototype: AmbrosiaVulgarisSeeds
     productPrototypes: [ FoodAmbrosiaVulgaris ]
-    mutationPrototypes: [ AmbrosiaDeusPlants ]
+    mutationPrototypes: [ AmbrosiaNobilisPlants ] # Arcane-Edit: AmbrosiaDeusPlants > AmbrosiaNobilisPlants
   - type: Plant
     lifespan: 25
     maturation: 10

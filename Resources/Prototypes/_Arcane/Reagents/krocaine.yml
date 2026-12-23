@@ -1,0 +1,29 @@
+- type: reagent
+  id: Krocaine
+  name: reagent-name-krocaine
+  group: Narcotics
+  desc: reagent-desc-krocaine
+  flavor: bitter
+  flavorMinimum: 0.05
+  color: "#8A2BE2"
+  physicalDesc: reagent-physical-desc-powdery
+  contrabandSeverity: Major
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.3
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectStealth
+        type: Add
+        time: 15
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 16
+        type: Add
+      - !type:ModifyHeartRate
+        amount: -3
+        lowerCap: 45
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectOpiated
+        type: Add
+        time: 15

@@ -2,3 +2,8 @@
   id: DiscountDansInventory
   startingInventory:
     FoodSnackCoalCrunch: 3
+
+- type: vendingMachineInventory
+  id: NutriMaxInventory
+  contrabandInventory:
+    KronkusSeeds: 1

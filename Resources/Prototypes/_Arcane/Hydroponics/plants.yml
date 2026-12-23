@@ -130,7 +130,7 @@
   name: sunfruit tree
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lemon.rsi
+    sprite: _Arcane/Objects/Specific/Hydroponics/lanternfruit.rsi
   - type: PlantData
     name: seeds-sunfruit-name
     packetPrototype: SunfruitSeeds
@@ -141,6 +141,7 @@
     production: 6
     yield: 3
     potency: 10
+    growthStages: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
   - type: PlantChemicals
@@ -153,3 +154,166 @@
         min: 1
         max: 4
         potencyDivisor: 25
+
+- type: entity
+  parent: BasePlant
+  id: KronkusPlants
+  categories: [HideSpawnMenu]
+  name: kronkus
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/kronkus.rsi
+  - type: PlantData
+    name: seeds-kronkus-name
+    packetPrototype: KronkusSeeds
+    productPrototypes: [ FoodKronkus ]
+  - type: Plant
+    lifespan: 60
+    maturation: 10
+    production: 8
+    yield: 3
+    potency: 10
+    growthStages: 3
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.5
+  - type: PlantChemicals
+    chemicals:
+      Krocaine:
+        min: 5
+        max: 20
+        potencyDivisor: 4
+      Nutriment:
+        min: 1
+        max: 5
+        potencyDivisor: 20
+
+- type: entity
+  parent: BasePlant
+  id: AmbrosiaNobilisPlants
+  categories: [HideSpawnMenu]
+  name: seeds-ambrosianobilis-name
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/ambrosia_nobilis.rsi
+  - type: PlantData
+    name: seeds-ambrosianobilis-name
+    packetPrototype: AmbrosiaNobilisSeeds
+    productPrototypes: [ FoodAmbrosiaNobilis ]
+    mutationPrototypes: [ AmbrosiaDeusPlants ]
+  - type: Plant
+    lifespan: 25
+    maturation: 10
+    production: 3
+    yield: 3
+    potency: 10
+    growthStages: 5
+  - type: PlantGrowth
+    waterConsumption: 0.5
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        min: 1
+        max: 2
+        potencyDivisor: 10
+      SpaceDrugs:
+        min: 1
+        max: 5
+        potencyDivisor: 20
+      Tricordrazine:
+        min: 1
+        max: 15
+        potencyDivisor: 25
+
+- type: entity
+  parent: BasePlant
+  id: CoffeeArabicaPlants
+  categories: [HideSpawnMenu]
+  name: arabica coffee
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_arabica.rsi
+  - type: PlantData
+    name: seeds-coffee-arabica-name
+    packetPrototype: CoffeeArabicaSeeds
+    productPrototypes: [ FoodCoffeeArabica ]
+  - type: Plant
+    lifespan: 55
+    maturation: 8
+    production: 6
+    yield: 4
+    potency: 10
+    growthStages: 5
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.5
+
+- type: entity
+  parent: BasePlant
+  id: CoffeeRobustaPlants
+  categories: [HideSpawnMenu]
+  name: robusta coffee
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_robust.rsi
+  - type: PlantData
+    name: seeds-coffee-robusta-name
+    packetPrototype: CoffeeRobustaSeeds
+    productPrototypes: [ FoodCoffeeRobusta ]
+  - type: Plant
+    lifespan: 55
+    maturation: 8
+    production: 6
+    yield: 4
+    potency: 10
+    growthStages: 5
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.5
+  - type: PlantChemicals
+    chemicals:
+      Ephedrine:
+        min: 3
+        max: 10
+        potencyDivisor: 5
+      Nutriment:
+        min: 1
+        max: 3
+        potencyDivisor: 20
+
+- type: entity
+  parent: BasePlant
+  id: BlueSpaceBananaPlants
+  categories: [HideSpawnMenu]
+  name: bluespace banana
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/blue_space_banana.rsi
+  - type: PlantData
+    name: seeds-bluespace-banana-name
+    packetPrototype: BlueSpaceBananaSeeds
+    productPrototypes: [ FoodBlueSpaceBanana ]
+  - type: Plant
+    lifespan: 60
+    maturation: 8
+    production: 6
+    yield: 3
+    potency: 10
+    growthStages: 6
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.5
+  - type: PlantChemicals
+    chemicals:
+      Singulo:
+        min: 5
+        max: 15
+        potencyDivisor: 4
+      Nutriment:
+        min: 1
+        max: 3
+        potencyDivisor: 20

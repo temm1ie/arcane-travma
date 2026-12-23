@@ -102,9 +102,13 @@
     - sweet
     - fruity
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lemon.rsi
+    sprite: _Arcane/Objects/Specific/Hydroponics/lanternfruit.rsi
   - type: Item
-    heldPrefix: produce
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
   - type: Produce
     plantId: SunfruitPlants
   - type: TriggerOnLand
@@ -117,4 +121,265 @@
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect
     predicted: true
+  - type: DeleteOnTrigger
+
+- type: entity
+  name: kronkus
+  parent: FoodProduceBase
+  id: FoodKronkus
+  description: A violet, bulbous fruit with a bitter, numbing taste.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+    - earthy
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Krocaine
+        Quantity: 10
+      - ReagentId: Nutriment
+        Quantity: 2
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/kronkus.rsi
+  - type: Produce
+    plantId: KronkusPlants
+
+- type: entity
+  name: ambrosia nobilis
+  parent: FoodProduceBase
+  id: FoodAmbrosiaNobilis
+  description: A blue medicinal plant for those who need to be topped off. May have some funky side effects.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - leafy
+    - medicine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tricordrazine
+        Quantity: 3
+      - ReagentId: SpaceDrugs
+        Quantity: 5
+      - ReagentId: Nutriment
+        Quantity: 2
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/ambrosia_nobilis.rsi
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
+  - type: Produce
+    plantId: AmbrosiaNobilisPlants
+  - type: Extractable
+    grindableSolutionName: food
+  - type: Clothing
+    sprite: _Arcane/Objects/Specific/Hydroponics/ambrosia_nobilis.rsi
+    slots:
+    - HEAD
+  - type: Tag
+    tags:
+    - Ambrosia
+  - type: FoodSequenceElement
+    entries:
+      Taco: AmbrosiaDeus
+      Burger: AmbrosiaDeusBurger
+
+- type: entity
+  name: arabica coffee cherries
+  parent: FoodProduceBase
+  id: FoodCoffeeArabica
+  description: Raw arabica coffee cherries. They need to be roasted before they are worth anything.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_arabica.rsi
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
+  - type: Produce
+    plantId: CoffeeArabicaPlants
+  - type: Construction
+    graph: CoffeeArabicaRoast
+    node: start
+    defaultTarget: roasted arabica coffee beans
+
+- type: entity
+  name: robusta coffee cherries
+  parent: FoodProduceBase
+  id: FoodCoffeeRobusta
+  description: Raw robusta coffee cherries with a sharp, bitter bite.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ephedrine
+        Quantity: 5
+      - ReagentId: Nutriment
+        Quantity: 2
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_robust.rsi
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
+  - type: Produce
+    plantId: CoffeeRobustaPlants
+  - type: Construction
+    graph: CoffeeRobustaRoast
+    node: start
+    defaultTarget: roasted robusta coffee beans
+
+- type: entity
+  name: roasted arabica coffee beans
+  parent: FoodBase
+  id: FoodCoffeeArabicaRoasted
+  description: Fragrant roasted arabica coffee beans.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+    - coffee
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Caffeine
+        Quantity: 5
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_arabica.rsi
+    state: produce
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  name: roasted robusta coffee beans
+  parent: FoodBase
+  id: FoodCoffeeRobustaRoasted
+  description: Roasted robusta coffee beans with a lingering stimulant kick.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+    - coffee
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Caffeine
+        Quantity: 5
+      - ReagentId: Ephedrine
+        Quantity: 5
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/coffee_robust.rsi
+    state: produce
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: produce
+      right:
+      - state: produce
+  - type: Extractable
+    grindableSolutionName: food
+
+- type: entity
+  name: bluespace banana
+  parent: FoodProduceBase
+  id: FoodBlueSpaceBanana
+  description: A banana that seems to phase in and out of reality.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - banana
+  - type: Edible
+    trash:
+    - TrashBlueSpaceBananaPeel
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Singulo
+        Quantity: 10
+      - ReagentId: Nutriment
+        Quantity: 5
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/blue_space_banana.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: BlueSpaceBananaPlants
+  - type: Extractable
+    grindableSolutionName: food
+  - type: Tag
+    tags:
+    - Fruit
+    - Banana
+
+- type: entity
+  name: blue space banana peel
+  parent: [ BaseItem, SolutionFood, SolutionVeryTiny ]
+  id: TrashBlueSpaceBananaPeel
+  description: "The pinnacle of the art of humor."
+  components:
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/blue_space_banana.rsi
+    state: peel
+  - type: Item
+    sprite: _Arcane/Objects/Specific/Hydroponics/blue_space_banana.rsi
+    heldPrefix: peel
+  - type: Slippery
+    slipSound:
+      path: /Audio/Effects/teleport_arrival.ogg
+      params:
+        volume: -5
+  - type: StepTrigger
+    intersectRatio: 0.2
+    triggerGroups:
+      types: [ SlipEntity ]
+  - type: CollisionWake
+    enabled: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        layer:
+        - SlipLayer
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 30
+        mask:
+        - ItemMask
+  - type: Tag
+    tags:
+    - Recyclable
+    - Trash
+    - BananaPeel
+  - type: SpaceGarbage
+  - type: TriggerOnSlip
+  - type: SpawnOnTrigger
+    proto: PortalBsBanan
+    useMapCoords: true
   - type: DeleteOnTrigger
