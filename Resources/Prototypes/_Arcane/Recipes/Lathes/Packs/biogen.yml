@@ -1,0 +1,8 @@
+- type: latheRecipePack
+  id: BioGenDurathreadStatic
+  recipes:
+  - BioGenClothingUniformJumpsuitDurathread
+  - BioGenClothingBackpackDuffelDurathread
+  - BioGenClothingHeadHelmetDurathread
+  - BioGenClothingOuterCoatDurathread
+  - BioGenClothingOuterArmourDurathread

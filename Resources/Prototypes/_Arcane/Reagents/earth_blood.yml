@@ -11,11 +11,44 @@
       effects:
       - !type:EvenHealthChange
         damage:
-          Burn: -2
-          Toxin: -2
-          Airloss: -2
-          Brute: -2
+          Burn: -4
+          Toxin: -4
+          Airloss: -4
+          Brute: -4
       - !type:HealthChange
         damage:
           types:
-            Cellular: 0.25
+            Cellular: 3
+        conditions:
+        - !type:ReagentCondition
+          reagent: EarthBlood
+          min: 11
+      - !type:ModifyHeartRate
+        amount: 5
+        heartRestart: true
+        autoStabilisation: true
+      - !type:Drunk
+        boozePower: 5
+        conditions:
+        - !type:ReagentCondition
+          reagent: EarthBlood
+          min: 11
+      - !type:GenericStatusEffect
+        key: Pacified
+        component: Pacified
+        time: 1
+        conditions:
+        - !type:ReagentCondition
+          reagent: EarthBlood
+          max: 10
+      - !type:AdjustReagent
+        reagent: Omnizine
+        amount: -3
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 8
+        type: Add
+        conditions:
+        - !type:ReagentCondition
+          reagent: EarthBlood
+          min: 11

@@ -100,3 +100,25 @@
     plantId: BlueSpaceBananaPlants
   - type: Sprite
     sprite: _Arcane/Objects/Specific/Hydroponics/blue_space_banana.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of duracotton seeds
+  description: "Seeds of a tough cotton plant that can be refined into durathread."
+  id: DuraCottonSeeds
+  components:
+  - type: Seed
+    plantId: DuraCottonPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cotton.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of legochnik seeds
+  description: "Seeds of a strange lung-like plant that breathes out air and filters harmful gases."
+  id: LegochnikSeeds
+  components:
+  - type: Seed
+    plantId: LegochnikPlants
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/legochnik.rsi

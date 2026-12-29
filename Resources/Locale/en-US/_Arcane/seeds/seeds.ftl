@@ -9,3 +9,5 @@ seeds-ambrosianobilis-display-name = ambrosia nobilis
 seeds-coffee-arabica-name = arabica coffee
 seeds-coffee-robusta-name = robusta coffee
 seeds-bluespace-banana-name = bluespace banana
+seeds-duracotton-name = duracotton
+seeds-legochnik-name = legochnik

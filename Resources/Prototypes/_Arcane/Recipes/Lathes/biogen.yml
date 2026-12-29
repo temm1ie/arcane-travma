@@ -9,3 +9,48 @@
   completetime: 3
   materials:
     Biomass: 40
+
+- type: latheRecipe
+  id: BioGenClothingUniformJumpsuitDurathread
+  result: ClothingUniformJumpsuitDurathread
+  categories:
+  - Clothing
+  completetime: 15
+  materials:
+    Durathread: 500
+
+- type: latheRecipe
+  id: BioGenClothingBackpackDuffelDurathread
+  result: ClothingBackpackDuffelDurathread
+  categories:
+  - Clothing
+  completetime: 10
+  materials:
+    Durathread: 500
+
+- type: latheRecipe
+  id: BioGenClothingHeadHelmetDurathread
+  result: ClothingHeadHelmetDurathread
+  categories:
+  - Clothing
+  completetime: 10
+  materials:
+    Durathread: 300
+
+- type: latheRecipe
+  id: BioGenClothingOuterCoatDurathread
+  result: ClothingOuterCoatDurathread
+  categories:
+  - Clothing
+  completetime: 15
+  materials:
+    Durathread: 500
+
+- type: latheRecipe
+  id: BioGenClothingOuterArmourDurathread
+  result: ClothingOuterArmourDurathread
+  categories:
+  - Clothing
+  completetime: 20
+  materials:
+    Durathread: 800

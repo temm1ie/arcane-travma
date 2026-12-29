@@ -176,3 +176,24 @@
     sprite: _Arcane/Goobstation/Clothing/OuterClothing/Coats/outcommjacket.rsi
 
 #central command jacket
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatDurathread
+  name: durathread jacket
+  description: A sturdy jacket woven from durathread, offering light protection without sacrificing mobility.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Coats/bomber.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Coats/bomber.rsi
+  - type: Armor
+    coverage:
+    - Torso
+    - Arm
+    - Hand
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Heat: 0.85

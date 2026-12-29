@@ -108,3 +108,22 @@
         Heat: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.6
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadHelmetDurathread
+  name: durathread helmet
+  description: A helmet woven from durathread, light and surprisingly tough.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Helmets/security.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Helmets/security.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Heat: 0.85

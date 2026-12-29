@@ -383,3 +383,59 @@
     proto: PortalBsBanan
     useMapCoords: true
   - type: DeleteOnTrigger
+
+- type: entity
+  name: duracotton boll
+  description: A tough, greyish boll of duracotton. Can be refined into durathread.
+  id: DuraCottonBol
+  parent: [FoodProduceBase, BaseSlicingRefinableFood]
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cotton.rsi
+  - type: FlavorProfile
+    flavors:
+    - cotton
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: Cellulose
+        Quantity: 10
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialDurathread1
+      amount: 2
+  - type: Produce
+    plantId: DuraCottonPlants
+  - type: Tag
+    tags:
+    - ClothMade
+    - CottonBoll
+
+- type: entity
+  name: legochnik fruit
+  parent: FoodProduceBase
+  id: FoodLegochnik
+  description: A fleshy, lung-shaped fruit with a faint medicinal smell.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bitter
+    - medicine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Salbutamol
+        Quantity: 5
+  - type: Sprite
+    sprite: _Arcane/Objects/Specific/Hydroponics/legochnik.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: LegochnikPlants
+  - type: Tag
+    tags:
+    - Vegetable

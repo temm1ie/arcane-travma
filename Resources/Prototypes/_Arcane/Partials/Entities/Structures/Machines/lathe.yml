@@ -32,3 +32,10 @@
     dynamicPacks:
     - ArcaneForensicConsumables
     - ArcaneDetectiveRecording
+
+- type: entity
+  id: Biogenerator
+  components:
+  - type: Lathe
+    staticPacks:
+    - BioGenDurathreadStatic

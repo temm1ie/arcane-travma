@@ -25,3 +25,17 @@
   - type: PlantData
     mutationPrototypes:
     - LifeCannabisPlants
+
+- type: entity
+  id: CottonPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - DuraCottonPlants
+
+- type: entity
+  id: PotatoPlants
+  components:
+  - type: PlantData
+    mutationPrototypes:
+    - LegochnikPlants
