@@ -20,6 +20,14 @@ public sealed partial class GunComponent : Component
     [DataField]
     public SoundSpecifier? SoundGunshot = new SoundPathSpecifier("/Audio/Weapons/Guns/Gunshots/smg.ogg");
 
+    // Arcane-Start
+    /// <summary>
+    /// Lower the gunshot pitch as its energy ammo is depleted.
+    /// </summary>
+    [DataField]
+    public bool UseChargePitch;
+    // Arcane-End
+
     /// <summary>
     /// The sound to use when the gun is fired.
     /// <seealso cref="GunRefreshModifiersEvent"/>

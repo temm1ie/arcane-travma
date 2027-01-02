@@ -6,6 +6,11 @@
   name: lionhunter's rifle
   description: An antique looking rifle that looks immaculate despite being clearly very old.
   components:
+  # Arcane-Start
+  - type: Tag
+    tags:
+    - WideTriggerGuard
+  # Arcane-End
   - type: Sprite
     sprite: _Goobstation/Heretic/Entities/lionhunter-icon.rsi
   - type: Item
@@ -25,7 +30,7 @@
     capacity: 3
     whitelist:
       tags:
-      - CartridgeAntiMateriel
+      - CartridgeHighCaliber # Arcane-Edit: CartridgeAntiMateriel > CartridgeHighCaliber
     proto: CartridgeLionhunter
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
@@ -34,7 +39,7 @@
   - type: StaticPrice
     price: 1000
   - type: Gun
-    projectileSpeed: 25
+    projectileSpeed: 40 # Arcane-Edit: 25 > 40
     unaffectedBySkill: true
   - type: SpeedModifiedOnWield
     walkModifier: 0.35

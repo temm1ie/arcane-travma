@@ -12,6 +12,7 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using static Robust.Client.UserInterface.Controls.BaseButton;
+using Robust.Shared.Utility; // Arcane
 
 namespace Content.Client.Cargo.UI
 {
@@ -164,6 +165,13 @@ namespace Content.Client.Cargo.UI
                         PointCost = { Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", ModifyCost(prototype.Cost).ToString())) }, // Trauma - use ModifyCost
                         Icon = { Texture = _spriteSystem.Frame0(prototype.Icon) }
                     };
+                    // Arcane-Start
+                    if (prototype.RequiredAlerts != null || prototype.RequiredAccess != null || prototype.Cooldown > TimeSpan.Zero)
+                    {
+                        button.RestrictionIcon.Visible = true;
+                        button.RestrictionIcon.TooltipSupplier = _ => CreateProductRestrictionTooltip(prototype);
+                    }
+                    // Arcane-End
                     button.MainButton.OnPressed += args =>
                     {
                         OnItemSelected?.Invoke(button);
@@ -218,7 +226,7 @@ namespace Content.Client.Cargo.UI
                 var product = _protoManager.Index<EntityPrototype>(productProto.Product);
                 var productName = productProto.Name;
                 var requester = !string.IsNullOrEmpty(order.Requester) ?
-                    order.Requester : Loc.GetString("cargo-console-menu-order-row-alerts-requester-unknown");
+                    FormattedMessage.EscapeText(order.Requester) : Loc.GetString("cargo-console-menu-order-row-alerts-requester-unknown"); // Arcane-Edit: Escape requester before rich-text rendering
                 var account = _protoManager.Index(order.Account);
 
                 var row = new CargoOrderRow

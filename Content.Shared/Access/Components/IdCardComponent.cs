@@ -29,12 +29,34 @@ public sealed partial class IdCardComponent : Component
     [Access(typeof(SharedIdCardSystem), typeof(SharedPdaSystem), typeof(SharedAgentIdCardSystem), Other = AccessPermissions.ReadWriteExecute)]
     public string? LocalizedJobTitle { set => _jobTitle = value; get => _jobTitle ?? (JobTitle != null ? Loc.GetString(JobTitle) : string.Empty); }
 
+    // Arcane-Start
+    /// <summary>
+    /// Official alternate title selected for the card, or null for a custom or default job title.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public ProtoId<JobAlternateTitlePrototype>? AlternateTitle;
+
+    /// <summary>
+    /// Job for which the alternate title was selected. A linked crew record may later refer to a different job.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public ProtoId<JobPrototype>? AlternateTitleJob;
+    // Arcane-End
+
     /// <summary>
     /// The state of the job icon rsi.
     /// </summary>
     [DataField]
     [AutoNetworkedField]
     public ProtoId<JobIconPrototype> JobIcon = "JobIconUnknown";
+
+    // Arcane-Start
+    /// <summary>
+    /// Whether this card's job icon may replace the ordinary typing indicator.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ShowDepartmentTypingIndicator = true;
+    // Arcane-End
 
     /// <summary>
     /// Holds the job prototype when the ID card has no associated station record

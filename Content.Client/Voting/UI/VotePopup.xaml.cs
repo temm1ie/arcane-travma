@@ -7,6 +7,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using System.Numerics; // Arcane
 
 namespace Content.Client.Voting.UI
 {
@@ -18,8 +19,9 @@ namespace Content.Client.Voting.UI
         [Dependency] private IEntityNetworkManager _net = default!;
 
         private readonly VoteManager.ActiveVote _vote;
-        private readonly Button[] _voteButtons;
+        private readonly (ContainerButton Button, RichTextLabel Label, string? Text)[] _voteButtons; // Arcane-Edit: Button[] > Button and wrapping label
         private readonly NetEntity? _targetEntity;
+        private TimeSpan? _displayedTimeLeft; // Arcane
 
         public VotePopup(VoteManager.ActiveVote vote)
         {
@@ -38,22 +40,112 @@ namespace Content.Client.Voting.UI
             }
 
             Modulate = Color.White.WithAlpha(0.75f);
-            _voteButtons = new Button[vote.Entries.Length];
+            _voteButtons = new (ContainerButton, RichTextLabel, string?)[vote.Entries.Length]; // Arcane-Edit: Button > Button and wrapping label
             var group = new ButtonGroup();
 
             for (var i = 0; i < _voteButtons.Length; i++)
             {
-                var button = new Button
+                // Arcane-Edit-Start: Preserve the full text even if one option is wider than a row.
+                var label = new RichTextLabel { HorizontalAlignment = HAlignment.Center };
+                var button = new ContainerButton
                 {
+                    StyleClasses = { ContainerButton.StyleClassButton },
                     ToggleMode = true,
                     Group = group
                 };
-                _voteButtons[i] = button;
+                button.AddChild(label);
+                _voteButtons[i] = (button, label, null);
+                // Arcane-Edit-End
                 VoteOptionsContainer.AddChild(button);
                 var i1 = i;
                 button.OnPressed += _ => _voteManager.SendCastVote(vote.Id, i1);
             }
         }
+
+        // Arcane-Start
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            if (float.IsFinite(availableSize.Y) && Parent is BoxContainer { Orientation: BoxContainer.LayoutOrientation.Vertical } stack)
+            {
+                var followingHeight = 0f;
+                var followingMinimum = 0f;
+                var remainingCount = 1;
+                for (var i = GetPositionInParent() + 1; i < stack.ChildCount; i++)
+                {
+                    if (stack.GetChild(i) is not VotePopup { Visible: true } following)
+                        continue;
+
+                    following.Measure(availableSize with { Y = float.PositiveInfinity });
+                    followingHeight += following.DesiredSize.Y;
+                    followingMinimum += following.MeasureVotingMinimum(availableSize.X);
+                    remainingCount++;
+                }
+
+                if (remainingCount > 1)
+                {
+                    var minimum = MeasureVotingMinimum(availableSize.X);
+                    var totalMinimum = minimum + followingMinimum;
+                    var surplus = availableSize.Y - totalMinimum;
+
+                    // Share only space beyond the individual minima; short votes can leave more for others.
+                    availableSize.Y = surplus >= 0f
+                        ? Math.Max(minimum + surplus / remainingCount, availableSize.Y - followingHeight)
+                        : availableSize.Y * minimum / totalMinimum;
+                }
+            }
+
+            var contentSize = VoteContents.Margin.Deflate(availableSize);
+            var optionsHeight = Math.Max(0f, contentSize.Y - MeasureFixedRows(contentSize));
+            if (VoteOptionsScroll.MaxHeight != optionsHeight)
+                VoteOptionsScroll.MaxHeight = optionsHeight;
+
+            return base.MeasureOverride(availableSize);
+        }
+
+        internal float MeasureVotingMinimum(float width)
+        {
+            var contentSize = VoteContents.Margin.Deflate(new Vector2(Math.Min(width, MaxWidth), float.PositiveInfinity));
+            var height = MeasureFixedRows(contentSize);
+            if (_voteButtons.Length > 0)
+            {
+                VoteOptionsScroll.Measure(contentSize);
+                height += _voteButtons[0].Button.DesiredSize.Y;
+            }
+
+            return VoteContents.Margin.Inflate(new Vector2(0, height)).Y;
+        }
+
+        private float MeasureFixedRows(Vector2 availableSize)
+        {
+            availableSize.Y = float.PositiveInfinity;
+            var separation = VoteContents.SeparationOverride.GetValueOrDefault();
+            var height = 0f;
+            foreach (var child in VoteContents.Children)
+            {
+                if (child == VoteOptionsScroll || !child.Visible)
+                    continue;
+
+                child.Measure(availableSize);
+                height += child.DesiredSize.Y + separation;
+            }
+
+            return height;
+        }
+
+        internal void InvalidatePrecedingVotes()
+        {
+            if (Parent is not BoxContainer { Orientation: BoxContainer.LayoutOrientation.Vertical } stack)
+                return;
+
+            stack.InvalidateMeasure();
+            var position = GetPositionInParent();
+            for (var i = 0; i < position; i++)
+            {
+                if (stack.GetChild(i) is VotePopup { Visible: true } preceding)
+                    preceding.InvalidateMeasure();
+            }
+        }
+        // Arcane-End
 
         public void UpdateData()
         {
@@ -63,18 +155,23 @@ namespace Content.Client.Voting.UI
             for (var i = 0; i < _voteButtons.Length; i++)
             {
                 var entry = _vote.Entries[i];
-                if (_vote.DisplayVotes)
+                // Arcane-Edit-Start: Only reflow options whose displayed text changed.
+                ref var option = ref _voteButtons[i];
+                var text = _vote.DisplayVotes
+                    ? Loc.GetString("ui-vote-button", ("text", entry.Text), ("votes", entry.Votes))
+                    : Loc.GetString("ui-vote-button-no-votes", ("text", entry.Text));
+                if (option.Text != text)
                 {
-                    _voteButtons[i].Text = Loc.GetString("ui-vote-button", ("text", entry.Text), ("votes", entry.Votes));
-                }
-                else
-                {
-                    _voteButtons[i].Text = Loc.GetString("ui-vote-button-no-votes", ("text", entry.Text));
+                    option.Text = text;
+                    option.Label.SetMessage(text, Color.White);
                 }
 
                 if (_vote.OurVote == i)
-                    _voteButtons[i].Pressed = true;
+                    option.Button.Pressed = true;
+                // Arcane-Edit-End
             }
+
+            InvalidatePrecedingVotes(); // Arcane
         }
 
         private void AttemptFollowVoteEntity()
@@ -101,7 +198,13 @@ namespace Content.Client.Voting.UI
             TimeLeftBar.Value = Math.Min(1, (float) ((curTime.TotalSeconds - _vote.StartTime.TotalSeconds) /
                                                      (_vote.EndTime.TotalSeconds - _vote.StartTime.TotalSeconds)));
 
-            TimeLeftText.Text = $"{timeLeft:m\\:ss}";
+            // Arcane-Edit-Start
+            if (_displayedTimeLeft != timeLeft)
+            {
+                _displayedTimeLeft = timeLeft;
+                TimeLeftText.Text = $"{timeLeft:m\\:ss}";
+            }
+            // Arcane-Edit-End
         }
     }
 }

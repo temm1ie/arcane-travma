@@ -1,6 +1,7 @@
 #nullable enable
 using System.Linq;
 using Content.Arcane.Client.Actions;
+using Content.Arcane.Shared.Actions;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Players;
 using Content.Shared.Actions.Components;
@@ -14,6 +15,9 @@ using Content.Client.UserInterface.Systems.Actions.Widgets;
 using Robust.Client.UserInterface;
 using Robust.Shared.Maths;
 using Content.Arcane.Common.Actions;
+using Content.Client.UserInterface.Systems.Actions.Controls;
+using Content.Shared.Actions;
+using Robust.Client.UserInterface.Controls;
 
 namespace Content.IntegrationTests.Tests._Arcane;
 
@@ -182,6 +186,8 @@ public sealed class ActionBarPortTest : InteractionTest
 
                 var removed = Grant();
                 var kept = Grant();
+                var button = bar.ActionsContainer.GetButtons().First(slot => slot.Action?.Owner == removed);
+                AssertDragPreview(button, actions, removed, kept);
                 var oldSlots = Slots();
                 var removedSlot = Array.IndexOf(oldSlots, (EntityUid?) removed);
                 var keptSlot = Array.IndexOf(oldSlots, (EntityUid?) kept);
@@ -220,9 +226,51 @@ public sealed class ActionBarPortTest : InteractionTest
         });
     }
 
+    private void AssertDragPreview(ActionButton button, Content.Client.Actions.ActionsSystem actions, EntityUid action, EntityUid provider)
+    {
+        using var preview = new SpriteView(CEntMan);
+        var spriteSystem = CEntMan.System<SpriteSystem>();
+        var previousIcon = button.Action!.Value.Comp.EntityIcon;
+        actions.SetEntityIcon(action, provider);
+        button.UpdateIcons();
+
+        // Both fixture actions have an ordinary and toggled sprite layer.
+        var expected = button.Action!.Value.Comp.ItemIconStyle == ItemActionIconStyle.BigItem ? provider : action;
+        var sprite = CEntMan.GetComponent<SpriteComponent>(expected);
+        var ent = (expected, sprite);
+        Assert.That(spriteSystem.LayerMapTryGet(ent, ActionVisuals.Icon, out var baseLayer, false), Is.True);
+        Assert.That(spriteSystem.LayerMapTryGet(ent, ActionVisuals.IconToggled, out var toggledLayer, false), Is.True);
+        var baseVisible = sprite.LayerData[baseLayer].Visible;
+        var toggledVisible = sprite.LayerData[toggledLayer].Visible;
+        try
+        {
+            spriteSystem.LayerSetVisible(ent, baseLayer, false);
+            spriteSystem.LayerSetVisible(ent, toggledLayer, true);
+            button.UpdateDragPreview(preview);
+            Assert.That(preview.Entity?.Owner, Is.EqualTo(expected));
+            var previewSprite = preview.Sprite!;
+            Assert.That(previewSprite, Is.SameAs(sprite), "A drag must render the live visible layers, not a single texture frame.");
+            Assert.That(previewSprite.LayerData[baseLayer].Visible, Is.False);
+            Assert.That(previewSprite.LayerData[toggledLayer].Visible, Is.True);
+
+            actions.SetEntityIcon(action, null);
+            button.UpdateIcons();
+            button.UpdateDragPreview(preview);
+            Assert.That(preview.Entity?.Owner, Is.EqualTo(action), "The action icon remains the fallback without a provider.");
+        }
+        finally
+        {
+            spriteSystem.LayerSetVisible(ent, baseLayer, baseVisible);
+            spriteSystem.LayerSetVisible(ent, toggledLayer, toggledVisible);
+            actions.SetEntityIcon(action, previousIcon);
+            button.UpdateIcons();
+        }
+    }
+
     [Test]
     public async Task ServerCapsPinsAndReturnsItsAuthoritativeSet()
     {
+        const int maxPins = PinnedActionPositions.MaxPins;
         EntProtoId[] candidates = [];
         EntProtoId[] actions = [];
         await Client.WaitPost(() =>
@@ -238,9 +286,9 @@ public sealed class ActionBarPortTest : InteractionTest
             actions = Server.ResolveDependency<IPrototypeManager>().EnumeratePrototypes<EntityPrototype>()
                 .Where(p => !p.Abstract && candidates.Contains(p.ID)
                     && p.TryGetComponent<ActionComponent>(out _, SEntMan.ComponentFactory))
-                .OrderBy(p => p.ID, StringComparer.Ordinal).Take(33).Select(p => new EntProtoId(p.ID)).ToArray();
+                .OrderBy(p => p.ID, StringComparer.Ordinal).Take(maxPins + 1).Select(p => new EntProtoId(p.ID)).ToArray();
         });
-        Assert.That(actions, Has.Length.EqualTo(33));
+        Assert.That(actions, Has.Length.EqualTo(maxPins + 1));
         await Client.WaitPost(() =>
         {
             foreach (var action in actions)
@@ -251,7 +299,7 @@ public sealed class ActionBarPortTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             accepted = ServerSession!.ContentData()!.PinnedActions.Keys.ToArray();
-            Assert.That(accepted, Has.Length.EqualTo(32));
+            Assert.That(accepted, Has.Length.EqualTo(maxPins));
         });
         await Client.WaitAssertion(() =>
         {
